@@ -150,3 +150,28 @@ def test_invalid_inputs_for_division():
     division = Division(user_id=dummy_user_id(), inputs=[10])
     with pytest.raises(ValueError, match="Inputs must be a list with at least two numbers."):
         division.get_result()
+
+# ======================================================================================
+# Extra coverage tests (appended)
+# ======================================================================================
+def test_cov_base_calculation_get_result_not_implemented():
+    calc = Calculation(user_id=dummy_user_id(), inputs=[1, 2])
+    with pytest.raises(NotImplementedError):
+        calc.get_result()
+
+
+def test_cov_calculation_repr_contains_inputs():
+    calc = Calculation(user_id=dummy_user_id(), inputs=[1, 2])
+    assert "inputs=[1, 2]" in repr(calc)
+
+
+@pytest.mark.parametrize("cls", [Addition, Subtraction, Multiplication, Division])
+def test_cov_get_result_rejects_non_list_inputs(cls):
+    with pytest.raises(ValueError, match="list"):
+        cls(user_id=dummy_user_id(), inputs="abc").get_result()
+
+
+@pytest.mark.parametrize("cls", [Addition, Subtraction, Multiplication, Division])
+def test_cov_get_result_rejects_too_few_inputs(cls):
+    with pytest.raises(ValueError, match="at least two"):
+        cls(user_id=dummy_user_id(), inputs=[1]).get_result()

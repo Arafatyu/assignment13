@@ -110,3 +110,66 @@ def test_user_login_invalid_password():
     with pytest.raises(ValidationError):
         UserLogin(**data)
 
+# ======================================================================================
+# Extra coverage tests (appended)
+# ======================================================================================
+from app.schemas.user import PasswordUpdate as CovPasswordUpdate
+from app.schemas.user import UserCreate as CovUserCreate
+
+COV_USER_FIELDS = {
+    "first_name": "Ada",
+    "last_name": "Lovelace",
+    "email": "ada@example.com",
+    "username": "adalovelace",
+}
+
+
+def test_cov_user_create_valid():
+    user = CovUserCreate(**COV_USER_FIELDS, password="SecurePass123!", confirm_password="SecurePass123!")
+    assert user.username == "adalovelace"
+
+
+def test_cov_user_create_password_mismatch():
+    with pytest.raises(ValidationError, match="do not match"):
+        CovUserCreate(**COV_USER_FIELDS, password="SecurePass123!", confirm_password="Different123!")
+
+
+@pytest.mark.parametrize(
+    "password, message",
+    [
+        ("securepass123!", "uppercase"),
+        ("SECUREPASS123!", "lowercase"),
+        ("SecurePass!!!!", "digit"),
+        ("SecurePass1234", "special"),
+    ],
+)
+def test_cov_user_create_weak_password(password, message):
+    with pytest.raises(ValidationError, match=message):
+        CovUserCreate(**COV_USER_FIELDS, password=password, confirm_password=password)
+
+
+def test_cov_password_update_valid():
+    update = CovPasswordUpdate(
+        current_password="OldPass123!",
+        new_password="NewPass123!",
+        confirm_new_password="NewPass123!",
+    )
+    assert update.new_password == "NewPass123!"
+
+
+def test_cov_password_update_confirmation_mismatch():
+    with pytest.raises(ValidationError, match="do not match"):
+        CovPasswordUpdate(
+            current_password="OldPass123!",
+            new_password="NewPass123!",
+            confirm_new_password="Another123!",
+        )
+
+
+def test_cov_password_update_same_as_current():
+    with pytest.raises(ValidationError, match="different"):
+        CovPasswordUpdate(
+            current_password="OldPass123!",
+            new_password="OldPass123!",
+            confirm_new_password="OldPass123!",
+        )

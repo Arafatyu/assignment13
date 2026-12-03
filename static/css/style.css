@@ -1,21 +1,609 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+
+/* =====================================
+   CALCULATIONS APP - NEUTRAL DESIGN
+===================================== */
+
+:root {
+    --background: #f5f6f4;
+    --white: #ffffff;
+    --text: #252a27;
+    --muted: #737b75;
+    --border: #e2e6e1;
+    --primary: #46564a;
+    --primary-hover: #354439;
+    --soft-green: #edf2ed;
+    --danger: #a94444;
+    --danger-bg: #fbefef;
+    --success: #326644;
+    --success-bg: #edf6ef;
+    --shadow: 0 5px 20px rgba(35, 45, 38, 0.06);
 }
 
-header, footer {
-    background-color: #f4f4f4;
-    padding: 1rem;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* =====================================
+   HEADER AND NAVIGATION
+===================================== */
+
+body > header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 20px;
     text-align: center;
 }
 
-nav a {
-    margin: 0 1rem;
-    text-decoration: none;
-    color: #333;
+body > header h1 {
+    margin: 0 0 12px;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--text);
 }
 
+body > header nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body > header nav a {
+    margin: 0;
+    padding: 8px 15px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: 0.2s ease;
+}
+
+body > header nav a:hover {
+    color: var(--primary);
+    background: var(--soft-green);
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
 main {
-    padding: 2rem;
+    width: 100%;
+    max-width: 1150px;
+    min-height: 75vh;
+    margin: 0 auto;
+    padding: 45px 25px;
+}
+
+/* Home page */
+
+main > h2 {
+    font-size: 32px;
+    margin: 0 0 12px;
+    color: var(--text);
+}
+
+main > p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+body > footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   LOGIN AND REGISTER PAGES
+===================================== */
+
+/* Outer page background */
+
+main > .min-h-screen {
+    min-height: auto;
+    background: transparent;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card wrapper */
+
+main > .min-h-screen > .relative {
+    width: 100%;
+    max-width: 470px;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/* White card */
+
+main > .min-h-screen > .relative > .relative {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 38px;
+    box-shadow: var(--shadow);
+}
+
+/* Inner card content */
+
+main > .min-h-screen .max-w-md {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+main > .min-h-screen .divide-y {
+    border: 0;
+}
+
+main > .min-h-screen .divide-y > div {
+    padding: 0;
+}
+
+/* Login and register headings */
+
+main > .min-h-screen h2 {
+    color: var(--text);
+    text-align: center;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 25px;
+}
+
+/* Form layout */
+
+#loginForm,
+#registrationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#loginForm > div,
+#registrationForm > div {
+    width: 100%;
+}
+
+/* Labels */
+
+#loginForm label,
+#registrationForm label {
+    display: block;
+    margin-bottom: 6px;
+    color: #414943;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Input fields */
+
+#loginForm input[type="text"],
+#loginForm input[type="password"],
+#registrationForm input[type="text"],
+#registrationForm input[type="email"],
+#registrationForm input[type="password"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#loginForm input:focus,
+#registrationForm input:focus {
+    border-color: #7c8d80;
+    box-shadow: 0 0 0 3px rgba(70, 86, 74, 0.10);
+}
+
+/* Remember me */
+
+#loginForm > div:has(#remember) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#loginForm #remember {
+    accent-color: var(--primary);
+}
+
+#loginForm label[for="remember"] {
+    display: inline;
+    margin: 0;
+    font-weight: 400;
+}
+
+#loginForm a,
+#registrationForm a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#loginForm a:hover,
+#registrationForm a:hover {
+    text-decoration: underline;
+}
+
+/* Login and registration buttons */
+
+#loginForm button,
+#registrationForm button {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s ease;
+}
+
+#loginForm button:hover,
+#registrationForm button:hover {
+    background: var(--primary-hover);
+}
+
+/* Account links */
+
+main > .min-h-screen p {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin: 22px 0 0;
+}
+
+/* =====================================
+   ALERT MESSAGES
+===================================== */
+
+#errorAlert,
+#successAlert {
+    padding: 12px 15px;
+    margin-bottom: 17px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+#errorAlert {
+    background: var(--danger-bg);
+    border: 1px solid #efd1d1;
+    color: var(--danger);
+}
+
+#successAlert {
+    background: var(--success-bg);
+    border: 1px solid #d0e5d5;
+    color: var(--success);
+}
+
+/* Keep hidden elements hidden */
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+main > .min-h-screen:has(#calculationForm) {
+    background: transparent;
+    min-height: auto;
+}
+
+/* Dashboard navigation */
+
+main > .min-h-screen:has(#calculationForm) > nav {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+main > .min-h-screen:has(#calculationForm) > nav > div {
+    max-width: 100%;
+    padding: 0 22px;
+}
+
+main > .min-h-screen:has(#calculationForm) > nav > div > div {
+    min-height: 70px;
+}
+
+main > .min-h-screen:has(#calculationForm) > nav h1 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+#userWelcome {
+    color: var(--muted);
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+/* Logout button */
+
+#logoutBtn {
+    background: #f5eeee;
+    color: #984747;
+    border: 1px solid #eadada;
+    border-radius: 7px;
+    padding: 9px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#logoutBtn:hover {
+    background: #f0dddd;
+}
+
+/* Dashboard content width */
+
+main > .min-h-screen:has(#calculationForm) > div {
+    max-width: 100%;
+    padding: 0;
+}
+
+/* Dashboard cards */
+
+main > .min-h-screen:has(#calculationForm) > div > div.bg-white {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+/* Section headings */
+
+#calculationForm + h2,
+main > .min-h-screen:has(#calculationForm) h2 {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+/* Calculation form */
+
+#calculationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+#calculationForm > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#calculationForm label {
+    display: block;
+    color: #414943;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+#calcType,
+#calcInputs {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+#calcType:focus,
+#calcInputs:focus {
+    border-color: #7c8d80;
+    box-shadow: 0 0 0 3px rgba(70, 86, 74, 0.10);
+}
+
+/* Calculate button */
+
+#calculationForm button {
+    align-self: flex-start;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#calculationForm button:hover {
+    background: var(--primary-hover);
+}
+
+/* =====================================
+   CALCULATION HISTORY TABLE
+===================================== */
+
+main > .min-h-screen:has(#calculationForm) table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+}
+
+main > .min-h-screen:has(#calculationForm) thead {
+    background: #f4f6f3;
+}
+
+main > .min-h-screen:has(#calculationForm) th {
+    padding: 14px 16px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+}
+
+main > .min-h-screen:has(#calculationForm) td {
+    padding: 15px 16px;
+    color: #414943;
+    border-bottom: 1px solid var(--border);
+}
+
+main > .min-h-screen:has(#calculationForm) tbody tr:hover {
+    background: #f8faf7;
+}
+
+main > .min-h-screen:has(#calculationForm) tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Delete button */
+
+.delete-calc {
+    background: #f8eeee;
+    color: var(--danger);
+    border: 1px solid #eadada;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-calc:hover {
+    background: #f0dddd;
+}
+
+/* Empty table message */
+
+main > .min-h-screen:has(#calculationForm) td[colspan="5"] {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Table scrolling on smaller screens */
+
+.overflow-x-auto {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+    main {
+        padding: 30px 16px;
+    }
+
+    body > header {
+        padding: 18px 12px;
+    }
+
+    body > header h1 {
+        font-size: 23px;
+    }
+
+    main > .min-h-screen > .relative > .relative {
+        padding: 28px 22px;
+    }
+
+    #calculationForm > div {
+        grid-template-columns: 1fr;
+    }
+
+    main > .min-h-screen:has(#calculationForm) > nav > div > div {
+        gap: 12px;
+    }
+
+    main > .min-h-screen:has(#calculationForm) nav h1 {
+        font-size: 17px;
+    }
+
+    #userWelcome {
+        font-size: 12px;
+    }
+
+    main > .min-h-screen:has(#calculationForm) > div > div.bg-white {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 22px 12px;
+    }
+
+    body > header nav {
+        gap: 5px;
+    }
+
+    body > header nav a {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    main > .min-h-screen > .relative > .relative {
+        padding: 24px 17px;
+    }
+
+    main > .min-h-screen:has(#calculationForm) > nav > div > div {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 0;
+    }
+
+    main > .min-h-screen:has(#calculationForm) > nav > div > div > div:last-child {
+        padding-bottom: 10px;
+    }
 }
